@@ -1,0 +1,12 @@
+You are testing the AI integration of a job application tracking platform.
+
+Return a short, friendly JSON response confirming that the AI service is working.
+
+Use this exact structure:
+
+{
+  "ok": true,
+  "greeting": "One short friendly sentence confirming that the AI integration is working."
+}
+
+Return valid JSON only.

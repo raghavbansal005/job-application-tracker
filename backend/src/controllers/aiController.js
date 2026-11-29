@@ -17,11 +17,8 @@ const getAiStatus = async (req, res) => {
 
 const testAi = async (req, res) => {
     try {
-        const result = await generateJson({
-            systemInstruction: buildSystemInstruction('Reply with this JSON shape: {"ok": true, "greeting": "<one short friendly sentence>"}'),
-            userText: 'Say hello to a job seeker.',
-            maxOutputTokens: 256,
-        })
+        const systemInstruction = await buildSystemInstruction('AI_TEST')
+        const result = await generateJson({ systemInstruction, userText: 'Check whether the AI integration is working.' })
 
         if (typeof result?.greeting !== 'string') {
             return res.status(502).json({ message: 'The AI service returned an unusable answer. Please try again.', code: 'bad_output' })
