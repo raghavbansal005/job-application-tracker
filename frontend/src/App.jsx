@@ -13,6 +13,7 @@ const Dashboard = lazy(() => import("./pages/app/Dashboard"))
 const Settings = lazy(() => import("./pages/app/Settings"))
 const Applications = lazy(() => import("./pages/app/Applications"))
 const NewApplication = lazy(() => import("./pages/app/NewApplication"))
+const ImportJob = lazy(() => import("./pages/app/ImportJob"))
 const ApplicationDetails = lazy(() => import("./pages/app/ApplicationDetails"))
 const EditApplication = lazy(() => import("./pages/app/EditApplication"))
 const Interviews = lazy(() => import("./pages/app/Interviews"))
@@ -39,6 +40,7 @@ function App() {
 
             <Route path="/applications" element={<Applications />} />
             <Route path="/applications/new" element={<NewApplication />} />
+            <Route path="/applications/import" element={<ImportJob />} />
             <Route path="/applications/:id/edit" element={<EditApplication />} />
             <Route path="/applications/:id" element={<ApplicationDetails />} />
 

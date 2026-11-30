@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { ArrowRight, BriefcaseBusiness, Columns3, ExternalLink, List, Plus, Search } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Columns3, ExternalLink, List, Plus, Search, Sparkles } from "lucide-react";
 
 import { getApplication, updateApplication } from "@/services/applicationService";
 import { useAuth } from "@/context/AuthContext";
@@ -140,9 +140,15 @@ function Applications() {
         <PageContainer>
             <div className="space-y-8">
                 <PageHeader title='Applications' description='Manage and track your applications.' action={
-                    <Button className="w-full sm:w-auto" onClick={() => navigate('/applications/new')}>
-                        <Plus className="mr-2 h-4 w-4" />Add Application
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                        <Button variant="outline" className="w-full sm:w-auto" onClick={() => navigate('/applications/import')}>
+                            <Sparkles className="mr-2 h-4 w-4" />Import with AI
+                        </Button>
+
+                        <Button className="w-full sm:w-auto" onClick={() => navigate('/applications/new')}>
+                            <Plus className="mr-2 h-4 w-4" />Add Application
+                        </Button>
+                    </div>
                 } />
 
                 <div className="flex flex-col gap-3 rounded-xl border border-border/60 bg-card p-4 sm:flex-row sm:items-center">
