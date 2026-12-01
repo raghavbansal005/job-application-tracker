@@ -89,7 +89,7 @@ function ImportJob() {
             setSaving(true)
             setSaveError("")
 
-            const applicationData = { company: extractedJob.company.trim(), jobTitle: extractedJob.jobTitle.trim(), jobUrl: extractedJob.jobUrl?.trim() || "", location: extractedJob.location?.trim() || "", employmentType: extractedJob.employmentType || "Full-time", status: "Wishlist", jobDescription: extractedJob.jobDescription || "" }
+            const applicationData = { company: extractedJob.company.trim(), jobTitle: extractedJob.jobTitle.trim(), jobUrl: extractedJob.jobUrl?.trim() || "", location: extractedJob.location?.trim() || "", employmentType: extractedJob.employmentType?.trim() || "Full-time", workplaceType: extractedJob.workplaceType?.trim() || null, salary: extractedJob.salary?.trim() || "", experience: extractedJob.experience?.trim() || "", requiredSkills: extractedJob.requiredSkills || [], preferredSkills: extractedJob.preferredSkills || [], responsibilities: extractedJob.responsibilities || [], qualifications: extractedJob.qualifications || [], benefits: extractedJob.benefits || [], status: "Wishlist", jobDescription: extractedJob.jobDescription || "" }
             await createApplication(applicationData)
             navigate("/applications")
         } catch (error) {
