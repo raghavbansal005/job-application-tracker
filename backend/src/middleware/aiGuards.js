@@ -10,7 +10,7 @@ const consume = async (key, limit, ttlSeconds) => {
         try {
             await AiUsage.findOneAndUpdate(
                 { key, count: { $lt: limit } },
-                { $inc: { count: 1 }, $setOnInsert: { expiresAt: new Date(Date.now() + ttlSeconds * 1000) } },
+                { $inc: { count: 1 }, $setOnInsert: { expireAt: new Date(Date.now() + ttlSeconds * 1000) } },
                 { upsert: true }
             )
             return true
